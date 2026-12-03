@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#0057b8"/><stop offset="0.35" stop-color="#00a3e0"/>
+<stop offset="0.65" stop-color="#6cc04a"/><stop offset="1" stop-color="#ffcf00"/></linearGradient></defs>
+<text x="280" y="110" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="900" fill="#152238" letter-spacing="10">JBS</text>
+<path d="M120 148 C 220 186 340 186 440 142" stroke="url(#g)" stroke-width="24" fill="none" stroke-linecap="round"/>
+</svg>
