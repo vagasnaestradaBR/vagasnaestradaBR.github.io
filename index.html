@@ -346,7 +346,7 @@ img{max-width:100%}
       <div class="gcard reveal"><h4>✍️ Contrato antes do 1º dia</h4><p>Você assina a CLT antes de dirigir. Salário, escala, rota e benefícios, tudo escrito. Nada de confiança de boca.</p></div>
       <div class="gcard reveal"><h4>🏢 Empresa verificável</h4><p>Razão social e CNPJ no rodapé deste site. Peça quando quiser que a gente envia no WhatsApp, antes de você dar qualquer passo.</p></div>
       <div class="gcard reveal"><h4>📞 Atendente com nome e ramal</h4><p>Quem responde é a Renata, do nosso RH, ramal 204. Gente de verdade, com nome e número fixo — nada de ligação fantasma.</p></div>
-      <div class="gcard reveal"><h4>🗂️ Documento sagrado</h4><p>Você manda foto. O original só passa de mão quando você assina o contrato. Desistiu? Devolvemos no mesmo dia, sem burocracia.</p></div>
+      <div class="gcard reveal"><h4>🗂️ Documento sagrado</h4><p>Você manda foto. Você nunca entrega documentos originais — apenas apresenta na admissão para conferência.</p></div>
       <div class="gcard reveal"><h4>🤝 Sem letra miúda</h4><p>Desligou, parou, mudou de ideia? Sem multa, sem jogo sujo, sem perrengue. Só uma boa sorte na estrada.</p></div>
     </div>
   </div>
@@ -518,5 +518,76 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 function go(n){if(n===2){p1.hidden=true;p2.hidden=false;bp.hidden=true;bv.hidden=false;lb.textContent='PASSO 2 DE 2 · SUA HABILITAÇÃO E EXPERIÊNCIA';bar.style.width='100%';var f=p2.closest('form');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'});}else{p1.hidden=false;p2.hidden=true;bp.hidden=false;bv.hidden=true;lb.textContent='PASSO 1 DE 2 · SEU CONTATO';bar.style.width='50%';var f=p1.closest('form');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'});}}
 bp.addEventListener('click',function(){var bad=null;p1.querySelectorAll('[required]').forEach(function(e){if(!e.checkValidity()){bad=bad||e;e.reportValidity();}});if(!bad)go(2);});
 bv.addEventListener('click',function(){go(1);});})();</script>
+
+<script id="vr-guard">
+/* vr-guard v1: mascara de telefone + validacao + protecao contra duplo envio */
+document.addEventListener("DOMContentLoaded", function() {
+  // Botao do cadastro sempre com o caminhaozinho (idempotente)
+  document.querySelectorAll("button[type='submit']").forEach(function(b){
+    if ((b.textContent||"").indexOf("ENVIAR E GARANTIR MINHA VAGA") !== -1 && b.textContent.indexOf("\ud83d\ude9b") === -1) {
+      b.textContent = "ENVIAR E GARANTIR MINHA VAGA \ud83d\ude9b";
+    }
+  });
+  // MASCARA AUTOMATICA DE CELULAR / WHATSAPP
+  var telInputs = Array.prototype.slice.call(document.querySelectorAll("input[type='tel'], input[name*='cel'], input[placeholder*='WhatsApp'], input[placeholder*='Celular']"));
+  telInputs.forEach(function(input){
+    input.setAttribute("maxlength","15");
+    input.addEventListener("input", function(e){
+      var v = e.target.value.replace(/\D/g,"");
+      if (v.length > 11) v = v.slice(0,11);
+      if (v.length > 2) v = "(" + v.slice(0,2) + ") " + v.slice(2);
+      if (v.length > 10) v = v.slice(0,10) + "-" + v.slice(10);
+      else if (v.length > 9) v = v.slice(0,9) + "-" + v.slice(9);
+      e.target.value = v;
+    });
+  });
+  // VALIDACAO DE CAMPOS DO FORMULARIO
+  function validarCampos(container){
+    var valido = true, primeiro = null;
+    var campos = container.querySelectorAll("input:not([type='hidden']), select");
+    Array.prototype.forEach.call(campos, function(campo){
+      if (campo.name === "bot" || campo.classList.contains("hp")) return;
+      if (campo.type === "email") return;
+      campo.style.borderColor = "";
+      var ehTel = (campo.type === "tel") || telInputs.indexOf(campo) !== -1;
+      if (!campo.hasAttribute("required") && !ehTel) return;
+      if (campo.hasAttribute("required") && !String(campo.value||"").trim()) {
+        campo.style.borderColor = "#e53e3e"; valido = false; if (!primeiro) primeiro = campo;
+      }
+      if (ehTel && String(campo.value||"").replace(/\D/g,"").length < 10) {
+        campo.style.borderColor = "#e53e3e"; valido = false; if (!primeiro) primeiro = campo;
+      }
+    });
+    if (!valido) {
+      if (primeiro) { try { primeiro.focus(); } catch(err) {} }
+      alert("Por favor, preencha todos os campos obrigatórios corretamente (incluindo o WhatsApp com DDD).");
+    }
+    return valido;
+  }
+  // Interceptar o botao AVANCAR (Passo 1), antes do script original do site
+  Array.prototype.forEach.call(document.querySelectorAll("button, a"), function(btn){
+    if ((btn.textContent||"").toUpperCase().indexOf("AVANÇAR") !== -1) {
+      btn.addEventListener("click", function(e){
+        var area = btn.closest ? (btn.closest("div, section, form") || document) : document;
+        var p1 = (area && area.querySelector) ? area.querySelector("#passo1") : null;
+        if (p1) area = p1;
+        if (!validarCampos(area)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+    }
+  });
+  // Envio final: valida e trava os botoes contra duplo clique
+  var form = document.querySelector("form[name='cadastro-motorista']") || document.querySelector("form");
+  if (form) {
+    form.addEventListener("submit", function(e){
+      if (!validarCampos(form)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      Array.prototype.forEach.call(form.querySelectorAll("button[type='submit']"), function(b){
+        if (b.disabled) return;
+        b.disabled = true;
+        if (b.textContent.indexOf("ENVIANDO CADASTRO") === -1) b.textContent = "ENVIANDO CADASTRO... ⏳";
+      });
+    }, true);
+  }
+});
+</script>
 </body>
 </html>
