@@ -184,6 +184,7 @@ img{max-width:100%}
 <meta name="twitter:card" content="summary_large_image">
 <style id="vr-finish">html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}button,[class*="btn"],[role="button"]{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;-webkit-tap-highlight-color:transparent}button:hover,[class*="btn"]:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}button:active,[class*="btn"]:active{transform:translateY(0) scale(.98)}a{transition:color .18s ease}article,[class*="card"],[class*="item"]{transition:transform .22s ease,box-shadow .22s ease}article:hover,[class*="card"]:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.16)}img{max-width:100%}::selection{background:#2563eb;color:#fff}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}@keyframes vrUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}main section:first-child{animation:vrUp .55s ease both}@media (min-width:768px){main section:nth-child(2){animation:vrUp .55s .08s ease both}main section:nth-child(3){animation:vrUp .55s .16s ease both}}</style>
 <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "EmploymentAgency", "name": "Rodovia Premier Recrutamento Logístico Ltda.", "alternateName": "Vaga Rodovia", "description": "Recrutamento e seleção de motoristas CNH C, D e E para operações rodoviárias e urbanas, com contratação direta nas empresas credenciadas da rede.", "areaServed": "BR", "foundingDate": "2026", "makesOffer": [{"@type":"Offer","price":"0","priceCurrency":"BRL","itemOffered":{"@type":"Service","name":"Cadastro e seleção gratuita de motoristas"}}], "hasOfferCatalog": {"@type":"OfferCatalog","name":"Vagas para motoristas CNH C, D e E","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"JobPosting","title":"Motorista CNH C","hiringOrganization":{"@type":"Organization","name":"Rodovia Premier Recrutamento Logístico Ltda."},"jobLocationType":"ON_SITE"}},{"@type":"Offer","itemOffered":{"@type":"JobPosting","title":"Motorista CNH D","hiringOrganization":{"@type":"Organization","name":"Rodovia Premier Recrutamento Logístico Ltda."},"jobLocationType":"ON_SITE"}},{"@type":"Offer","itemOffered":{"@type":"JobPosting","title":"Motorista CNH E","hiringOrganization":{"@type":"Organization","name":"Rodovia Premier Recrutamento Logístico Ltda."},"jobLocationType":"ON_SITE"}}]}, "contactPoint": [{"@type":"ContactPoint","telephone":"+55-92-92922-4321","contactType":"customer service","availableLanguage":["pt-BR"]}], "sameAs": ["https://vagasnaestradaBR.github.io/vagas/", "https://vagasnaestradaBR.github.io/senat/"]}</script>
+<style id="polish2">.pbox img{max-height:56px;max-width:100%;width:auto;height:auto;object-fit:contain;display:block}.midcta{padding:24px 0;background:linear-gradient(90deg,#f5b301,#ffcf3d)}.midcta-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.midcta-t{color:#1a1206;font-weight:800;font-size:1.05rem;margin:0}.passo[hidden]{display:none!important}.passo-ind{margin:6px 0 14px}.plbl{font-size:.75rem;letter-spacing:.08em;color:rgba(255,255,255,.7);font-weight:700}.bar{height:6px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:50%;background:#f5b301;border-radius:4px;transition:width .3s}.btn-voltar{margin-top:12px;background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.25);width:100%;padding:12px;border-radius:10px;cursor:pointer;font-weight:600}@media (max-width:720px){.sec{padding-top:56px;padding-bottom:56px}}</style>
 </head>
 <body>
 <div class="topbar">📢 PROCESSO SELETIVO 2026 ABERTO — restam <b id="slots">37</b> cadastros hoje <span class="live">● AO VIVO</span></div>
@@ -256,7 +257,8 @@ img{max-width:100%}
       </article>
     </div>
   </div>
-</section>
+</section><div class="midcta reveal"><div class="wrap midcta-in"><p class="midcta-t">FEZ A CONTA? ENTÃO ENCURTE A FILA.</p><a href="#cadastro" class="btn lg" style="background:#10151f;color:#ffd34d;border-color:#10151f;font-weight:700">IR DIRETO PARA O CADASTRO →</a><small style="color:#4d3a05;font-weight:600">Leva 3 minutos · 2 passos · zero taxa</small></div></div>
+
 
 <section class="sec" id="documentacao">
   <div class="wrap split-doc">
@@ -414,15 +416,18 @@ img{max-width:100%}
       <input type="hidden" name="form-name" value="cadastro-motorista">
       <input type="hidden" name="origem" value="site-vagas">
       <input type="text" name="bot" tabindex="-1" autocomplete="off" class="hp">
+<div class="passo-ind"><span class="plbl" id="plbl">PASSO 1 DE 2 · SEU CONTATO</span><div class="bar"><i id="pbar"></i></div></div>
+<div class="passo" id="passo1">
       <label>Nome completo *</label>
       <input type="text" name="nome" placeholder="Como está na sua CNH" required>
       <label>Celular / WhatsApp *</label>
       <input type="tel" name="celular" placeholder="(62) 9224-3213" pattern="[0-9()\-+ ]{10,16}" required>
-      <label>E-mail</label>
-      <input type="email" name="email" placeholder="voce@email.com">
       <label>Cidade / UF *</label>
       <input type="text" name="cidade" placeholder="Ex.: Sorocaba/SP" required>
-      <label>Categoria da CNH *</label>
+      </div>
+<button type="button" class="btn btn-gold lg full" id="bprox">AVANÇAR →</button>
+<div class="passo" id="passo2" hidden>
+<label>Categoria da CNH *</label>
       <select name="categoria" required>
         <option value="" disabled selected>Selecione</option>
         <option>CNH C — caminhão toco / truck</option>
@@ -456,10 +461,13 @@ img{max-width:100%}
       <select name="experiencia">
         <option>Nunca dirigi profissionalmente</option><option>Alguma experiência</option><option>Experiência sólida</option><option>Sou motorista rodoviário</option>
       </select>
-      <label>Observações (opcional)</label>
+      <label>E-mail</label>
+      <input type="email" name="email" placeholder="voce@email.com">
+<label>Observações (opcional)</label>
       <textarea name="obs" rows="2" placeholder="Conte se tem disponibilidade de início imediata, restrições de rota…"></textarea>
       <br>
-      <button type="submit" class="btn btn-gold lg full">ENVIAR E GARANTIR MINHA VAGA 🚛</button>
+      <button type="submit" class="btn btn-gold lg full">ENVIAR E GARANTIR MINHA VAGA 🚛</button><button type="submit" class="btn btn-gold lg full">ENVIAR E GARANTIR MINHA VAGA 🚛</button>
+<button type="button" class="btn-voltar" id="bvolt" hidden>← VOLTAR</button>
       <p class="fine">Ao enviar, você autoriza o contato sobre esta seleção pelos meios informados. Seus dados não são compartilhados com terceiros.</p>
     </form>
   </div>
@@ -502,5 +510,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 <script id="cd-fallback">(function(){var t=new Date("2026-12-15T23:59:59-03:00").getTime(),e=document.getElementById("cd");function p(n){return String(n).padStart(2,"0")}function u(){if(!e)return;var d=Math.max(0,t-Date.now());e.textContent=d<=0?"ENCERRA EM 15/12":p(Math.floor(d/864e5))+"d "+p(Math.floor(d/36e5)%24)+"h "+p(Math.floor(d/6e4)%60)+"m "+p(Math.floor(d/1e3)%60)+"s"}u();setInterval(u,1000)})();</script>
+<script id="form-steps">(function(){var p1=document.getElementById('passo1'),p2=document.getElementById('passo2'),bp=document.getElementById('bprox'),bv=document.getElementById('bvolt'),lb=document.getElementById('plbl'),bar=document.getElementById('pbar');if(!p1||!p2)return;
+function go(n){if(n===2){p1.hidden=true;p2.hidden=false;bp.hidden=true;bv.hidden=false;lb.textContent='PASSO 2 DE 2 · SUA HABILITAÇÃO E EXPERIÊNCIA';bar.style.width='100%';var f=p2.closest('form');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'});}else{p1.hidden=false;p2.hidden=true;bp.hidden=false;bv.hidden=true;lb.textContent='PASSO 1 DE 2 · SEU CONTATO';bar.style.width='50%';var f=p1.closest('form');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'});}}
+bp.addEventListener('click',function(){var bad=null;p1.querySelectorAll('[required]').forEach(function(e){if(!e.checkValidity()){bad=bad||e;e.reportValidity();}});if(!bad)go(2);});
+bv.addEventListener('click',function(){go(1);});})();</script>
 </body>
 </html>
